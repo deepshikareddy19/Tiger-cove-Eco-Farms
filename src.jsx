@@ -47,6 +47,15 @@ const stops = [
     "Air-conditioned guest room with beds and a rocking chair",
   ],
   [
+    "double",
+    "double",
+    MoonStar,
+    "Double bed",
+    "Room for two",
+    "A wooden double bed, a ceiling fan and air conditioning make this a comfortable spot to turn in before an early start.",
+    "Double bed with green cushions beneath a curtained window",
+  ],
+  [
     "safari",
     "tiger",
     PawPrint,
@@ -54,6 +63,42 @@ const stops = [
     "Into Tipeshwar",
     "Look for tracks in the dust and listen for alarm calls. Tiger sightings are a matter of luck. Arrange sanctuary entry separately and check your gate and reporting time before you travel.",
     "Young tiger looking back on a forest trail",
+  ],
+  [
+    "cubs",
+    "cubs",
+    PawPrint,
+    "Wildlife album · I",
+    "Three sets of stripes",
+    "One cub rests in the grass while two walk down the track. Look closely at the markings above their eyes.",
+    "Three young tigers on a dirt road",
+  ],
+  [
+    "drive",
+    "drive",
+    Sunrise,
+    "Wildlife album · II",
+    "The crossing",
+    "A calf follows the herd across a dusty road. The best seat on a drive is often in a vehicle standing still.",
+    "Safari vehicle waiting as elephants cross",
+  ],
+  [
+    "deer",
+    "deer",
+    Leaf,
+    "Wildlife album · III",
+    "A curious visitor",
+    "A deer noses up to a wing mirror. On a forest drive, give animals space and keep food and hands inside the vehicle.",
+    "Deer beside a vehicle mirror",
+  ],
+  [
+    "bear",
+    "bear",
+    PawPrint,
+    "Wildlife album · IV",
+    "A crescent of gold",
+    "A pale crescent stands out against the dark coat of this Himalayan black bear. Photograph by Dhritiman Mukherjee.",
+    "Black bear with a golden chest marking",
   ],
   [
     "evening",
@@ -171,7 +216,11 @@ function App() {
       <section className="hero">
         <div className="land" />
         <header>
-          <a className="brand" href="#top">
+          <a
+            aria-label="Tiger Cove Eco Farms home"
+            className="brand"
+            href="#top"
+          >
             <img src="./mark.png" alt="" />
             <span>
               Tiger Cove<small>Eco Farms</small>
@@ -244,16 +293,28 @@ function App() {
                   [
                     "The day begins in the branches.",
                     "There’s time for another chapter.",
+                    "Set the alarm for first light.",
                     "Sometimes the forest gives you just a footprint.",
+                    "No two faces quite alike.",
+                    "Let the herd set the pace.",
+                    "Who’s watching whom?",
+                    "A moon in the shade.",
                     "Every drive leaves a story.",
                   ][i]
                 }
                 ”
               </blockquote>
-              <a className="link" href={id === "stay" ? map : "#contact"}>
-                {id === "stay" ? "Get directions" : "Enquire about a stay"}{" "}
-                <ArrowUpRight />
-              </a>
+              {label.startsWith("Wildlife") ? (
+                <small className="caption">
+                  From a wider wildlife collection. These photographs do not
+                  document Tipeshwar sightings.
+                </small>
+              ) : (
+                <a className="link" href={id === "stay" ? map : "#contact"}>
+                  {id === "stay" ? "Get directions" : "Enquire about a stay"}{" "}
+                  <ArrowUpRight />
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -267,22 +328,30 @@ function App() {
         </div>
       </section>
       <footer id="contact">
-        <img src="./mark.png" alt="Tiger Cove Eco Farms" />
-        <div className="label">Contact</div>
-        <h2>
-          Plan your <i>stay</i>
-        </h2>
-        <p>Call with your dates and group size for rates and availability.</p>
-        <a className="pill call" href="tel:+917972983369">
-          <Phone /> +91 79729 83369
-        </a>
-        <div className="links">
-          <a href={map} target="_blank">
-            Google Maps <ArrowUpRight />
-          </a>
-          <a href={insta} target="_blank">
-            Instagram <ArrowUpRight />
-          </a>
+        <div className="reservation">
+          <div className="seal">
+            <img src="./logo.webp" alt="Tiger Cove Eco Farms" />
+          </div>
+          <div className="details">
+            <div className="label">Contact &amp; reservations</div>
+            <h2>
+              Plan your <i>stay</i>
+            </h2>
+            <p>
+              Call with your dates and group size for rates and availability.
+            </p>
+            <a className="pill call" href="tel:+917972983369">
+              <Phone /> +91 79729 83369
+            </a>
+            <div className="links">
+              <a href={map} target="_blank">
+                Google Maps <ArrowUpRight />
+              </a>
+              <a href={insta} target="_blank">
+                Instagram <ArrowUpRight />
+              </a>
+            </div>
+          </div>
         </div>
         <div className="base">
           © {new Date().getFullYear()} Tiger Cove Eco Farms{" "}

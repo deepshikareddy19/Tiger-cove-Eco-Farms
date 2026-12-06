@@ -1,0 +1,5 @@
+modules = ["nodejs-24"]
+run = "npm install && __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=$REPLIT_DEV_DOMAIN npm run dev -- --host 0.0.0.0 --port 5173"
+[[ports]]
+localPort = 5173
+externalPort = 80
