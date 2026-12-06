@@ -107,7 +107,7 @@ export function drive(ST) {
       lane = mobile ? 0.09 : 0.5;
     let x = lane + (0.14 - lane) * turn + 0.72 * across - 0.36 * face,
       y = 0.5 - 0.19 * turn + 0.17 * zoom;
-    const base = Math.min(mobile ? w * 0.29 : w * 0.158, 185, h * 0.32);
+    const base = Math.min(mobile ? w * 0.24 : w * 0.158, 185, h * 0.32);
     let size = base * (1 + 0.25 * turn) + zoom * 2 * Math.min(w, h);
     let pixels = size > 300 ? 1024 : 384;
     if (pixels !== res) {

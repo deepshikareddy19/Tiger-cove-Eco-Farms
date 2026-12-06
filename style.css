@@ -452,3 +452,10 @@ footer h2 {
     padding-top: 6svh;
   }
 }
+blockquote {
+  margin: 1em 0;
+  color: #885923;
+  font:
+    italic 500 24px/1.2 "Cormorant Garamond",
+    serif;
+}

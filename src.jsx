@@ -238,6 +238,18 @@ function App() {
               </div>
               <h2>{title}</h2>
               <p>{body}</p>
+              <blockquote>
+                “
+                {
+                  [
+                    "The day begins in the branches.",
+                    "There’s time for another chapter.",
+                    "Sometimes the forest gives you just a footprint.",
+                    "Every drive leaves a story.",
+                  ][i]
+                }
+                ”
+              </blockquote>
               <a className="link" href={id === "stay" ? map : "#contact"}>
                 {id === "stay" ? "Get directions" : "Enquire about a stay"}{" "}
                 <ArrowUpRight />
