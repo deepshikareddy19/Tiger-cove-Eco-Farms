@@ -25,12 +25,27 @@ export function Chapter({ page }) {
       <div className="collections">
         {page.groups.map((group) => (
           <section className="collection" key={group.title}>
-            <h2>{group.title}</h2>
-            {group.text && <p>{group.text}</p>}
-            <div className="photos">
-              {group.photos.map(({ src, caption }) => (
+            <div
+              className={
+                "photos" + (group.photos.length % 2 ? " paired-intro" : "")
+              }
+            >
+              <div className="collection-intro">
+                <h2>{group.title}</h2>
+                {group.text && <p>{group.text}</p>}
+              </div>
+              {group.photos.map(({ src, caption, position, square }) => (
                 <figure key={src}>
-                  <img loading="lazy" src={src} alt={caption} />
+                  <div
+                    className={square ? "photo-frame square" : "photo-frame"}
+                  >
+                    <img
+                      loading="lazy"
+                      src={src}
+                      alt={caption}
+                      style={{ objectPosition: position }}
+                    />
+                  </div>
                   <figcaption>{caption}</figcaption>
                 </figure>
               ))}

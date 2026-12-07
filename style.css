@@ -701,14 +701,13 @@ article {
 .collection h2 {
   font-size: clamp(42px, 5vw, 68px);
 }
-.collection > p {
+.collection-intro p {
   max-width: 65ch;
 }
 .photos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  margin-top: 25px;
   align-items: start;
 }
 .photos figure {
@@ -718,14 +717,29 @@ article {
   outline: 0;
   overflow: visible;
 }
-.photos img {
+.collection-intro {
+  grid-column: 1/-1;
+}
+.paired-intro .collection-intro {
+  grid-column: auto;
+  align-self: center;
+}
+.photo-frame {
+  box-sizing: border-box;
+  aspect-ratio: 3/2;
+  padding: 5px;
+  border: 1px solid #bca778;
+  background: #fffaf0;
+  overflow: hidden;
+}
+.photo-frame.square {
+  aspect-ratio: 1;
+}
+.photos .photo-frame img {
   display: block;
-  max-height: 460px;
   width: 100%;
-  height: auto;
-  object-fit: contain;
-  object-position: left;
-  background: #eae5d8;
+  height: 100%;
+  object-fit: cover;
 }
 .photos figcaption {
   font-size: 14px;

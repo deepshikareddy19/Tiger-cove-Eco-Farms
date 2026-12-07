@@ -1,6 +1,7 @@
-const photo = (file, caption) => ({
+const photo = (file, caption, framing = {}) => ({
   src: "./gallery/" + file + ".webp",
   caption,
+  ...framing,
 });
 
 export const chapters = [
@@ -12,9 +13,10 @@ export const chapters = [
       src: "./cottage.webp",
       caption: "A raised cottage among the trees at Tiger Cove",
     },
-    summary: "Three spacious cottages, a restaurant and room around the fire.",
+    summary:
+      "Eight spacious cottages for more than 20 guests, with a restaurant and room around the fire.",
     description:
-      "Our three spacious cottages accommodate around 10–14 guests in total. Choose a double or triple-bed arrangement, or tell us how many are coming and we can arrange extra beds.",
+      "Our eight spacious cottages can accommodate more than 20 guests in total. Choose a double or triple-bed arrangement, or tell us how many are coming and we can arrange extra beds.",
     quote:
       "The best part of an early start is coming back with a story for the breakfast table.",
     groups: [
@@ -29,7 +31,9 @@ export const chapters = [
           ),
           photo("stay1.jpg", "The cottage bedroom from the doorway"),
           photo("stay2.jpg", "Separate beds and space to unpack"),
-          photo("stay.jpg", "The washbasin and mirror inside the room"),
+          photo("stay.jpg", "The washbasin and mirror inside the room", {
+            position: "50% 62%",
+          }),
         ],
       },
       {
@@ -131,11 +135,13 @@ export const chapters = [
           photo(
             "Birds-Bees_Wildlife-Biodiversity_Tipeshwar_WLI-768x768.jpg.webp",
             "An owl peers out from green leaves",
+            { square: true },
           ),
           photo("Birds.webp", "Two birds share a low perch"),
           photo(
             "peacock_bird.jpg",
             "A peacock balances its long train along a fallen branch",
+            { position: "50% 20%" },
           ),
         ],
       },
@@ -143,8 +149,8 @@ export const chapters = [
   },
   {
     slug: "deer-and-bears",
-    name: "Deer & Bears",
-    title: "Deer & bears",
+    name: "Other animals",
+    title: "Other animals",
     cover: photo(
       "deerspotter_tippeshwar.jpeg",
       "A spotted deer steps out onto a forest track",
@@ -173,10 +179,9 @@ export const chapters = [
             "tippeshwar_bears.webp",
             "Bear portrait with a pale crescent on the chest",
           ),
-          photo(
-            "bear.jpeg",
-            "Archived Tipeshwar sloth bear sighting card from Wild Excursions",
-          ),
+          photo("bear.jpeg", "Sloth bear on a forest track · Wild Excursions", {
+            position: "50% 50%",
+          }),
         ],
       },
     ],
