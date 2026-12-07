@@ -223,12 +223,47 @@ export function drive(ST) {
     x = Math.min(1, Math.max(0, x));
     return x * x * (3 - 2 * x);
   };
-  let w, h, start, end, res;
+  const cards = [...route.querySelectorAll(".chapter-card")];
+  const trail = route.querySelector(".drive-trail path");
+  let w, h, start, end, res, waypoints;
+  function routePosition(y) {
+    const next = waypoints.findIndex((point) => point.y >= y);
+    if (next <= 0)
+      return {
+        x: waypoints[next === 0 ? 0 : waypoints.length - 1].x,
+        heading: 0,
+      };
+    const from = waypoints[next - 1],
+      to = waypoints[next];
+    const t = (y - from.y) / (to.y - from.y);
+    const slope = (6 * t * (1 - t) * (to.x - from.x)) / (to.y - from.y);
+    return {
+      x: from.x + (to.x - from.x) * smooth(t),
+      heading: Math.atan(slope),
+    };
+  }
   function measure() {
     w = document.documentElement.clientWidth;
     h = finish.firstChild.offsetHeight;
     start = route.offsetTop;
     end = finish.offsetTop;
+    waypoints = [{ x: w / 2, y: 0 }];
+    cards.forEach((card, index) => {
+      const right = index % 2 === 0;
+      const x = right
+        ? card.offsetLeft * 0.56
+        : (w + card.offsetLeft + card.offsetWidth) / 2;
+      for (const fraction of [0.12, 0.88])
+        waypoints.push({ x, y: card.offsetTop + card.offsetHeight * fraction });
+    });
+    waypoints.push({ x: w * 0.5, y: route.offsetHeight });
+    let path = "M " + waypoints[0].x + " 0";
+    waypoints.slice(1).forEach((to, i) => {
+      const from = waypoints[i],
+        third = (to.y - from.y) / 3;
+      path += ` C ${from.x} ${from.y + third} ${to.x} ${to.y - third} ${to.x} ${to.y}`;
+    });
+    trail.setAttribute("d", path);
     draw();
   }
   function draw() {
@@ -245,7 +280,8 @@ export function drive(ST) {
     host.hidden = alpha === 0;
     if (!alpha) return;
     const mobile = w <= 800,
-      lane = mobile ? 0.09 : 0.5;
+      position = routePosition(scrollY + h * 0.5 - start),
+      lane = position.x / w;
     let x = lane + (0.14 - lane) * turn + 0.72 * across - 0.36 * face,
       y = 0.5 - 0.19 * turn + 0.17 * zoom;
     const base = Math.min(mobile ? w * 0.24 : w * 0.158, 185, h * 0.32);
@@ -270,7 +306,8 @@ export function drive(ST) {
     camera.position.z = 10 - 3 * zoom;
     car.rotation.set(
       1.14 - 0.94 * turn - 0.15 * face,
-      1.47 * (turn - face) -
+      position.heading * (1 - turn) +
+        1.47 * (turn - face) -
         (mobile ? 0 : 0.66) * Math.sin(Math.PI * turn) +
         0.05 * Math.sin(distance * 0.27) * (1 - turn) -
         0.46 * Math.sin(Math.PI * face),
@@ -295,6 +332,7 @@ export function drive(ST) {
       o.material?.map?.dispose();
       o.material?.dispose();
     });
+    trail.removeAttribute("d");
     host.replaceChildren();
     document.body.classList.remove("driving");
     title.removeAttribute("style");

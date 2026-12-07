@@ -149,8 +149,8 @@ export const chapters = [
   },
   {
     slug: "deer-and-bears",
-    name: "Other animals",
-    title: "Other animals",
+    name: "Other sitings",
+    title: "Other sitings",
     cover: photo(
       "deerspotter_tippeshwar.jpeg",
       "A spotted deer steps out onto a forest track",

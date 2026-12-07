@@ -213,6 +213,9 @@ function App() {
         </p>
       </section>
       <div className="route">
+        <svg className="drive-trail" aria-hidden="true">
+          <path />
+        </svg>
         {chapters.map((chapter) => (
           <a
             className="chapter-card"
