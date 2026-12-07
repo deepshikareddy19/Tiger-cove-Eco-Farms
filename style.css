@@ -612,3 +612,160 @@ article {
 .driving .finish {
   height: 310svh;
 }
+.route {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 12%;
+  padding: 0 7% 48px;
+}
+.chapter-card {
+  display: block;
+  border-bottom: 1px solid #b89a6690;
+  padding-bottom: 18px;
+}
+.chapter-card img {
+  width: 100%;
+  height: clamp(150px, 17vw, 275px);
+  object-fit: cover;
+  display: block;
+}
+.chapter-card div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.chapter-card h2 {
+  font-size: clamp(34px, 4vw, 60px);
+}
+.chapter-card p {
+  margin: 8px 0 0;
+}
+.chapter-card svg {
+  width: 27px;
+  height: 27px;
+}
+.chapter {
+  --bar: 85px;
+}
+.chapter nav [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.chapter-opening {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: stretch;
+  background: #183e31;
+  color: #fff4d9;
+}
+.chapter-opening > div {
+  align-self: center;
+  padding: clamp(34px, 6vw, 120px);
+}
+.chapter-opening h1 {
+  font-size: clamp(62px, 7vw, 125px);
+  margin: 28px 0 20px;
+}
+.chapter-opening p {
+  color: #f3ecdb;
+  max-width: 48ch;
+}
+.chapter-opening > img {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  max-height: 680px;
+  object-fit: cover;
+}
+.home-link {
+  font-size: 13px;
+  color: #e5c992;
+}
+.chapter-quote {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 65px 6%;
+  font-size: clamp(29px, 3.8vw, 52px);
+}
+.collections {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 6%;
+}
+.collection {
+  border-top: 1px solid #bca778;
+  padding: 35px 0;
+}
+.collection h2 {
+  font-size: clamp(42px, 5vw, 68px);
+}
+.collection > p {
+  max-width: 65ch;
+}
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 25px;
+  align-items: start;
+}
+.photos figure {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: auto;
+  outline: 0;
+  overflow: visible;
+}
+.photos img {
+  display: block;
+  max-height: 460px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left;
+  background: #eae5d8;
+}
+.photos figcaption {
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 9px 0;
+  color: #465344;
+}
+.next-chapter {
+  display: block;
+  text-align: center;
+  background: #e7d7b6;
+  padding: 32px;
+  font: 500 32px "Cormorant Garamond";
+}
+@media (max-width: 800px) {
+  .route {
+    grid-template-columns: 1fr;
+    padding-left: 22%;
+    gap: 24px;
+  }
+  .chapter-card img {
+    height: 150px;
+  }
+  .chapter-opening {
+    grid-template-columns: 1fr;
+  }
+  .chapter-opening > img {
+    min-height: 0;
+    height: 34svh;
+  }
+  .photos {
+    grid-template-columns: 1fr;
+  }
+  .chapter-quote {
+    padding: 42px 8%;
+  }
+  .chapter header {
+    --bar: 72px;
+  }
+  nav.open {
+    gap: 4vw;
+  }
+}
